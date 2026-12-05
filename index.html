@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Electrify Technologies in Mutare, Zimbabwe: Spark Point of Sale, websites, WhatsApp chatbots, HR and facial recognition attendance software.">
+<meta name="description" content="Electrify Technologies in Mutare, Zimbabwe: Spark Point of Sale, Electrify Intelligence AI monitoring for CCTV and mines, home automation, websites, WhatsApp chatbots and HR software.">
 <meta name="theme-color" content="#ffffff">
-<title>Electrify Technologies | Spark POS, Websites, HR Software | Mutare, Zimbabwe</title>
+<title>Electrify Technologies | Spark POS, AI CCTV Monitoring, Home Automation | Mutare, Zimbabwe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Domine:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -143,12 +143,46 @@ section{padding:3.5rem 0}
 .ct p{display:flex;gap:.8rem;color:var(--navy);font-weight:600;font-size:.95rem;margin-bottom:.9rem;word-break:break-word}
 .ct .ic{color:var(--teal);margin-top:.15rem}
 .ct a:hover{text-decoration:underline}
-footer{background:var(--navy);color:#c7cdf0;padding:1.8rem 0;font-size:.85rem}
-.ft{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;align-items:center}
-footer a{color:#fff;font-weight:700}
 .wa{position:fixed;right:1rem;bottom:1rem;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);animation:ring 2s ease-out infinite}
 .wa .ic{width:28px;height:28px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* intelligence, home, map, footer */
+.art{display:block;width:100%;height:auto;border-radius:1.2rem;box-shadow:var(--shadow)}
+.ai{background:linear-gradient(160deg,#0f1650,#161b57 55%,#1b2780);color:#c7cdf0}
+.ai h2,.ai h3,.ai h4{color:#fff}
+.ai p{color:#c7cdf0}
+.ai .pill{background:rgba(21,195,166,.18);color:#7ff0d9}
+.ai .btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.ai .btn.o:hover{background:rgba(255,255,255,.1)}
+.ai .f{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);box-shadow:none}
+.ai .f p{color:#b7bfe8}
+.ai .f .ib{background:rgba(21,195,166,.18);color:#7ff0d9}
+.ai .f:hover .ib{background:var(--teal2);color:#0f1650}
+.ai .hl .ic{color:var(--teal2)}
+.ai .hl li{color:#dfe3fb}
+.ai .art{box-shadow:0 24px 60px -24px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1)}
+.blk{margin-top:4rem}
+.steps{display:grid;gap:1rem;margin-top:4rem;counter-reset:s}
+.steps li{position:relative;padding:1.2rem 1.2rem 1.2rem 4.2rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:1rem;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:1.2rem;top:1.15rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--teal2);color:#0f1650;font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;color:#fff}
+.steps span{font-size:.9rem;color:#b7bfe8}
+.cmds{display:grid;gap:.7rem;margin:1.4rem 0 1.8rem}
+.cmds li{display:flex;gap:.8rem;align-items:center;padding:.8rem 1rem;background:#fff;border:1px solid var(--line);border-radius:.9rem .9rem .9rem .2rem;box-shadow:var(--shadow);color:var(--navy);font-weight:700;font-size:.95rem}
+.cmds .ic{color:var(--teal);width:1.4rem;height:1.4rem}
+.map{margin-top:2rem;border-radius:1.2rem;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);aspect-ratio:4/3;background:var(--ice)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+footer{background:#0f1450;color:#c7cdf0;padding-top:3rem;font-size:.9rem}
+.fx{display:grid;gap:2rem;padding-bottom:2.4rem}
+.flogo{font-family:'Domine',serif;font-weight:700;color:#fff;font-size:1.25rem;display:block;margin-bottom:.7rem}
+.fx p{color:#aab3e0;max-width:22rem;font-size:.88rem}
+.fc h4{color:#fff;margin-bottom:.9rem;font-size:.95rem}
+.fc li{margin-bottom:.55rem}
+.fc a{color:#c7cdf0}
+.fc a:hover{color:#fff;text-decoration:underline}
+.fbw{border-top:1px solid rgba(255,255,255,.12)}
+.fbot{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between;padding-top:1.2rem;padding-bottom:1.2rem;font-size:.82rem;color:#aab3e0}
 
 /* tablet and up */
 @media(min-width:700px){
@@ -177,6 +211,18 @@ section{padding:5.5rem 0}
 .fg{grid-template-columns:repeat(3,1fr);gap:1.1rem}
 .grid{grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+}
+@media(min-width:700px){
+.steps{grid-template-columns:repeat(3,1fr)}
+.fx{grid-template-columns:1fr 1fr}
+.map{aspect-ratio:16/9}
+}
+@media(min-width:960px){
+.links{gap:1.3rem}
+.links a{font-size:.85rem}
+.blk{margin-top:6rem}
+.fx{grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:3rem}
+.map{aspect-ratio:21/9}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .rv .bar{transform:none}}
 </style>
@@ -208,6 +254,13 @@ section{padding:5.5rem 0}
 <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 1 1 21 11.5z"/></symbol>
 <symbol id="i-face" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="m17 11 2 2 4-4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 2l9 7.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
 </defs>
 </svg>
 
@@ -215,9 +268,10 @@ section{padding:5.5rem 0}
 <a href="#" class="logo" aria-label="Electrify Technologies home"><img src="logo.png" alt="" onerror="this.replaceWith(document.createTextNode('Electrify Technologies'))"></a>
 <ul class="links" id="links">
 <li><a href="#spark-pos">Spark POS</a></li>
+<li><a href="#intelligence">Intelligence</a></li>
+<li><a href="#smart-home">Smart Home</a></li>
 <li><a href="#package">3in1 Package</a></li>
 <li><a href="#hr">HR &amp; Attendance</a></li>
-<li><a href="#schoolbucks">Schoolbucks</a></li>
 <li><a href="#about">Contact</a></li>
 </ul>
 <a class="btn s" href="https://wa.me/263719618527?text=Hello%20Electrify%20Technologies%2C%20I%27m%20interested%20in%20your%20software" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> WhatsApp us</a>
@@ -229,7 +283,7 @@ section{padding:5.5rem 0}
 <div>
 <span class="pill">Electrify Technologies, Mutare, Zimbabwe</span>
 <h1>Software that helps Zimbabwean businesses run properly.</h1>
-<p class="lead">We make Spark Point of Sale for shops and restaurants, build websites and WhatsApp chatbots, and supply HR and attendance software for companies and schools.</p>
+<p class="lead">We make Spark Point of Sale for shops and restaurants, build AI monitoring for CCTV and smart-home systems, create websites and WhatsApp chatbots, and supply HR and attendance software for companies and schools.</p>
 <div class="row">
 <a class="btn" href="#spark-pos">See Spark POS</a>
 <a class="btn o" href="https://wa.me/263719618527?text=Hello%2C%20I%27d%20like%20a%20Spark%20POS%20demo" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> Ask for a demo</a>
@@ -284,7 +338,157 @@ section{padding:5.5rem 0}
 </div>
 </div></section>
 
-<section id="package" class="tint"><div class="wrap two">
+<section id="intelligence" class="ai"><div class="wrap">
+<div class="two">
+<div>
+<span class="pill">Electrify Intelligence</span>
+<h2>An automated supervisor for your site</h2>
+<span class="bar"></span>
+<p>We add custom-built AI models to the CCTV you already have. The system watches every camera, day and night, and alerts you in real time when someone breaks a rule.</p>
+<p style="margin-top:.9rem">Tell us your rules: nobody on a phone in this area, nobody standing here for more than a minute, nobody entering that room. We build the model around them.</p>
+<div class="row" style="margin-top:1.6rem">
+<a class="btn" href="https://wa.me/263719618527?text=I%27d%20like%20to%20know%20more%20about%20Electrify%20Intelligence%20AI%20monitoring" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> Talk to us about monitoring</a>
+</div>
+</div>
+<div class="picwrap"><svg class="art" viewBox="0 0 560 380" role="img" aria-label="CCTV view with AI detections: phone in use, standing too long and a restricted zone entered">
+<defs><clipPath id="cp1"><rect x="16" y="16" width="528" height="280" rx="10"/></clipPath></defs>
+<rect width="560" height="380" rx="18" fill="#0f1650"/>
+<g clip-path="url(#cp1)">
+<rect x="16" y="16" width="528" height="280" fill="#1a2370"/>
+<path d="M110 16v190M250 16v190M390 16v190M520 16v190" stroke="#2a3694" stroke-width="2"/>
+<rect x="16" y="206" width="528" height="90" fill="#222d8c"/>
+<path d="M16 206h528" stroke="#3342b0" stroke-width="2"/>
+<path d="M60 296 150 206M200 296 250 206M340 296 330 206M480 296 410 206" stroke="#2c3aa0" stroke-width="1.5"/>
+<rect x="372" y="224" width="150" height="62" rx="4" fill="#ff9d9d" fill-opacity=".14" stroke="#ff9d9d" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="150" cy="132" r="13" fill="#dfe4ff"/><rect x="133" y="149" width="34" height="66" rx="15" fill="#4f6bff"/><rect x="163" y="158" width="8" height="14" rx="2" fill="#fff"/>
+<rect x="116" y="106" width="78" height="116" rx="6" fill="none" stroke="#15c3a6" stroke-width="2.5"/>
+<rect x="116" y="84" width="112" height="22" rx="5" fill="#15c3a6"/><text x="124" y="99" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Phone in use</text>
+<circle cx="290" cy="140" r="13" fill="#dfe4ff"/><rect x="273" y="157" width="34" height="58" rx="15" fill="#7a8cff"/>
+<rect x="256" y="114" width="68" height="108" rx="6" fill="none" stroke="#ffd166" stroke-width="2.5"/>
+<rect x="256" y="92" width="142" height="22" rx="5" fill="#ffd166"/><text x="264" y="107" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Standing over 1 min</text>
+<circle cx="448" cy="150" r="13" fill="#dfe4ff"/><rect x="431" y="167" width="34" height="52" rx="15" fill="#5a74ff"/>
+<rect x="414" y="124" width="68" height="104" rx="6" fill="none" stroke="#ff9d9d" stroke-width="2.5"/>
+<rect x="364" y="102" width="170" height="22" rx="5" fill="#ff9d9d"/><text x="372" y="117" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Restricted zone entered</text>
+<rect x="16" y="16" width="528" height="3" fill="#15c3a6" opacity=".55"><animate attributeName="y" values="16;292;16" dur="6s" repeatCount="indefinite"/></rect>
+<rect x="28" y="26" width="150" height="24" rx="12" fill="#000" fill-opacity=".4"/><circle cx="43" cy="38" r="4.5" fill="#ff5a5a"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="54" y="42" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">LIVE · Camera 03</text>
+</g>
+<rect x="16" y="308" width="528" height="58" rx="12" fill="#fff"/>
+<circle cx="50" cy="337" r="16" fill="#ff9d9d"/><text x="50" y="344" text-anchor="middle" fill="#161b57" font-size="20" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">!</text>
+<text x="78" y="332" fill="#161b57" font-size="16" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Alert: restricted zone entered</text>
+<text x="78" y="352" fill="#6b7394" font-size="13" font-family="Plus Jakarta Sans,sans-serif">Camera 03 · just now</text>
+</svg></div>
+</div>
+
+<div class="fg">
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-phone"/></svg></span><div><h4>Phone use</h4><p>Flag anyone using a phone where phones are not allowed</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-clock"/></svg></span><div><h4>Standing too long</h4><p>Catch anyone staying in one spot for more than a minute</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-lock"/></svg></span><div><h4>Restricted areas</h4><p>Know when someone enters a room or zone they should not</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-moon"/></svg></span><div><h4>After-hours activity</h4><p>Spot activity that should not happen at night</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-eye"/></svg></span><div><h4>Custom rules</h4><p>Models built around your site and your policies</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-alert"/></svg></span><div><h4>Real-time alerts</h4><p>Be told as it happens, not after reviewing footage</p></div></div>
+</div>
+
+<div class="two rev blk">
+<div class="picwrap"><svg class="art" viewBox="0 0 560 380" role="img" aria-label="Mine site at night with AI detections: restricted room and tank emptied after hours">
+<defs><clipPath id="cp2"><rect x="16" y="16" width="528" height="280" rx="10"/></clipPath><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1040"/><stop offset="1" stop-color="#1d2988"/></linearGradient></defs>
+<rect width="560" height="380" rx="18" fill="#0f1650"/>
+<g clip-path="url(#cp2)">
+<rect x="16" y="16" width="528" height="280" fill="url(#sk)"/>
+<g fill="#cfd6ff" opacity=".7"><circle cx="60" cy="60" r="1.6"/><circle cx="150" cy="44" r="1.2"/><circle cx="240" cy="78" r="1.6"/><circle cx="330" cy="50" r="1.2"/><circle cx="410" cy="88" r="1.4"/><circle cx="520" cy="130" r="1.2"/></g>
+<circle cx="478" cy="68" r="20" fill="#e6e9ff"/><circle cx="488" cy="62" r="18" fill="#122070"/>
+<path d="M16 236 110 176 190 220 290 156 400 214 470 184 544 224V296H16z" fill="#18227a"/>
+<rect x="16" y="254" width="528" height="42" fill="#141c63"/>
+<g stroke="#7f8fee" stroke-width="4" fill="none" stroke-linejoin="round"><path d="M64 254 96 122 128 254"/><path d="M78 204h36M86 164h20"/><circle cx="96" cy="114" r="14"/></g>
+<path d="M96 128V254" stroke="#7f8fee" stroke-width="2"/>
+<polygon points="172,198 228,172 284,198" fill="#2f3cb0"/><rect x="180" y="198" width="96" height="56" fill="#26329a"/><rect x="214" y="216" width="28" height="38" fill="#0b1040"/>
+<rect x="166" y="150" width="124" height="112" rx="6" fill="none" stroke="#ff9d9d" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="166" y="128" width="134" height="22" rx="5" fill="#ff9d9d"/><text x="174" y="143" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Restricted room</text>
+<circle cx="318" cy="224" r="8" fill="#dfe4ff"/><rect x="310" y="234" width="16" height="22" rx="8" fill="#5a74ff"/>
+<rect x="350" y="198" width="86" height="56" fill="#2f3cb0"/><ellipse cx="393" cy="254" rx="43" ry="10" fill="#2f3cb0"/><ellipse cx="393" cy="198" rx="43" ry="10" fill="#3d4cc8"/>
+<path d="M366 214h54M366 228h54" stroke="#5a6be0" stroke-width="2"/>
+<rect x="340" y="150" width="106" height="116" rx="6" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="340" y="128" width="176" height="22" rx="5" fill="#ffd166"/><text x="348" y="143" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Tank emptied after hours</text>
+<rect x="16" y="16" width="528" height="3" fill="#15c3a6" opacity=".55"><animate attributeName="y" values="16;292;16" dur="7s" repeatCount="indefinite"/></rect>
+<rect x="28" y="26" width="196" height="24" rx="12" fill="#000" fill-opacity=".4"/><circle cx="43" cy="38" r="4.5" fill="#ff5a5a"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="54" y="42" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">LIVE · Camera 07 · Night</text>
+</g>
+<rect x="16" y="308" width="528" height="58" rx="12" fill="#fff"/>
+<circle cx="50" cy="337" r="16" fill="#ffd166"/><text x="50" y="344" text-anchor="middle" fill="#161b57" font-size="20" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">!</text>
+<text x="78" y="332" fill="#161b57" font-size="16" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Alert: tank activity after hours</text>
+<text x="78" y="352" fill="#6b7394" font-size="13" font-family="Plus Jakarta Sans,sans-serif">Camera 07 · just now</text>
+</svg></div>
+<div>
+<h2>Built for mines</h2>
+<span class="bar"></span>
+<p>On a mine, the wrong activity in the wrong place at the wrong time matters. We build custom AI to monitor your premises and tell you the moment something happens in a restricted area.</p>
+<ul class="hl">
+<li><svg class="ic"><use href="#i-check"/></svg> A room that nobody should enter</li>
+<li><svg class="ic"><use href="#i-check"/></svg> A tank that should not be emptied at night</li>
+<li><svg class="ic"><use href="#i-check"/></svg> Any other restricted area on site</li>
+<li><svg class="ic"><use href="#i-check"/></svg> Alerts in real time</li>
+</ul>
+<a class="btn o" href="https://wa.me/263719618527?text=I%27d%20like%20AI%20monitoring%20for%20our%20mine" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> Monitor your mine</a>
+</div>
+</div>
+
+<ol class="steps">
+<li><b>Tell us your rules</b><span>Where your cameras are and what must not happen there.</span></li>
+<li><b>We build your model</b><span>Custom AI made for your site and added to your existing CCTV.</span></li>
+<li><b>It watches, you get alerted</b><span>Every camera is monitored and you are alerted in real time.</span></li>
+</ol>
+</div></section>
+
+<section id="smart-home" class="tint"><div class="wrap two">
+<div>
+<span class="pill">Home automation</span>
+<h2>Run your home with your voice</h2>
+<span class="bar"></span>
+<p>Say it and it happens. We set up smart-home systems so you can control your doors, windows, curtains, TV and lights with simple voice commands to Google.</p>
+<ul class="cmds">
+<li><svg class="ic"><use href="#i-mic"/></svg> “Hey Google, open the door.”</li>
+<li><svg class="ic"><use href="#i-mic"/></svg> “Hey Google, open my windows.”</li>
+<li><svg class="ic"><use href="#i-mic"/></svg> “Hey Google, open the curtains.”</li>
+<li><svg class="ic"><use href="#i-mic"/></svg> “Hey Google, turn off the TV.”</li>
+<li><svg class="ic"><use href="#i-mic"/></svg> “Hey Google, turn off the lights.”</li>
+</ul>
+<a class="btn" href="https://wa.me/263719618527?text=I%27d%20like%20to%20know%20more%20about%20home%20automation" target="_blank" rel="noopener"><svg class="ic"><use href="#i-home"/></svg> Ask about home automation</a>
+</div>
+<div class="picwrap"><svg class="art" viewBox="0 0 560 380" role="img" aria-label="Smart home controlled by voice: curtains, TV, lights and door">
+<defs><clipPath id="cp3"><rect width="560" height="380" rx="18"/></clipPath></defs>
+<rect width="560" height="380" rx="18" fill="#eaf4fb"/>
+<g clip-path="url(#cp3)"><circle cx="60" cy="330" r="110" fill="#d4f3ec"/><circle cx="520" cy="30" r="60" fill="#fde6e6"/></g>
+<polygon points="206,120 372,48 538,120" fill="#161b57"/>
+<rect x="222" y="120" width="300" height="214" fill="#fff" stroke="#cdd8ea" stroke-width="2"/>
+<rect x="244" y="150" width="100" height="98" rx="4" fill="#cfe9ff" stroke="#9db8d8" stroke-width="2"/>
+<circle cx="268" cy="176" r="10" fill="#ffd166"/>
+<path d="M244 150h32v98h-32zM312 150h32v98h-32z" fill="#15c3a6"/>
+<path d="M238 148h112" stroke="#161b57" stroke-width="3" stroke-linecap="round"/>
+<path d="M400 120v26" stroke="#161b57" stroke-width="2"/>
+<circle cx="400" cy="160" r="30" fill="#ffd166" opacity=".3"><animate attributeName="r" values="26;38;26" dur="3s" repeatCount="indefinite"/></circle>
+<circle cx="400" cy="158" r="12" fill="#ffd166"/>
+<rect x="360" y="196" width="88" height="54" rx="5" fill="#0f1650"/><rect x="366" y="202" width="76" height="42" rx="3" fill="#1f2a85"/>
+<rect x="394" y="250" width="20" height="12" fill="#0f1650"/><rect x="382" y="262" width="44" height="5" rx="2" fill="#0f1650"/>
+<rect x="460" y="214" width="46" height="120" rx="3" fill="#0f1650"/>
+<polygon points="506,214 480,224 480,326 506,334" fill="#2d4de0"/><circle cx="486" cy="282" r="3" fill="#ffd166"/>
+<rect x="38" y="236" width="56" height="96" rx="20" fill="#161b57"/>
+<ellipse cx="66" cy="248" rx="20" ry="5" fill="none" stroke="#15c3a6" stroke-width="2.5"/>
+<g fill="#15c3a6"><circle cx="54" cy="280" r="3"/><circle cx="66" cy="280" r="3"/><circle cx="78" cy="280" r="3"/><circle cx="60" cy="296" r="3"/><circle cx="72" cy="296" r="3"/></g>
+<path d="M106 270q14-18 0-36M118 276q22-24 0-48" fill="none" stroke="#15c3a6" stroke-width="3" stroke-linecap="round"/>
+<rect x="26" y="34" width="178" height="76" rx="16" fill="#fff"/><polygon points="58,110 80,110 62,130" fill="#fff"/>
+<text x="44" y="64" fill="#6b7394" font-size="14" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Hey Google,</text>
+<text x="44" y="91" fill="#161b57" font-size="18" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">open the curtains</text>
+<rect x="104" y="148" width="116" height="40" rx="14" fill="#fff"/><text x="162" y="173" text-anchor="middle" fill="#161b57" font-size="14" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Turn off the TV</text>
+<g font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#161b57">
+<rect x="214" y="346" width="76" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="228" cy="358" r="4" fill="#15c3a6"/><text x="238" y="362">Curtains</text>
+<rect x="294" y="346" width="76" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="308" cy="358" r="4" fill="#15c3a6"/><text x="318" y="362">TV</text>
+<rect x="374" y="346" width="76" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="388" cy="358" r="4" fill="#15c3a6"/><text x="398" y="362">Lights</text>
+<rect x="454" y="346" width="76" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="468" cy="358" r="4" fill="#15c3a6"/><text x="478" y="362">Door</text>
+</g>
+</svg></div>
+</div></section>
+
+<section id="package"><div class="wrap two">
 <div>
 <span class="tag">Limited offer 2026</span>
 <h2>The 3in1 Business Package</h2>
@@ -301,7 +505,7 @@ section{padding:5.5rem 0}
 <div class="picwrap"><img class="pic" src="package-3in1.jpg" alt="Electrify Technologies 3in1 Business Package: website design, WhatsApp chatbot and company emails for $150" loading="lazy"></div>
 </div></section>
 
-<section id="hr"><div class="wrap two rev">
+<section id="hr" class="tint"><div class="wrap two rev">
 <div class="picwrap"><img class="pic" src="hr-attendance.jpg" alt="Facial Recognition Attendance System by Electrify Technologies" loading="lazy"></div>
 <div>
 <h2>Facial Recognition Attendance System</h2>
@@ -320,7 +524,7 @@ section{padding:5.5rem 0}
 </div>
 </div></section>
 
-<section id="schoolbucks" class="tint"><div class="wrap">
+<section id="schoolbucks"><div class="wrap">
 <div class="sb">
 <div>
 <span class="pill">Upcoming project</span>
@@ -341,7 +545,7 @@ section{padding:5.5rem 0}
 </div>
 </div></section>
 
-<section id="solutions"><div class="wrap">
+<section id="solutions" class="tint"><div class="wrap">
 <div class="center intro"><h2>Other things we build</h2><span class="bar"></span><p>If your problem isn’t listed here, tell us about it. We take on custom work.</p></div>
 <div class="grid">
 <div class="sv"><span class="ib"><svg class="ic"><use href="#i-chat"/></svg></span><h3>WhatsApp automation</h3><p>Chatbot flows that answer customers around the clock, show your product catalogue and capture leads.</p><a class="btn s o" href="https://wa.me/263719618527?text=I%20need%20a%20WhatsApp%20chatbot%20for%20my%20business" target="_blank" rel="noopener">Ask about chatbots</a></div>
@@ -352,7 +556,7 @@ section{padding:5.5rem 0}
 </div>
 </div></section>
 
-<section id="about" class="tint"><div class="wrap about">
+<section id="about"><div class="wrap about">
 <div>
 <h2>Talk to a real person</h2>
 <span class="bar"></span>
@@ -365,15 +569,43 @@ section{padding:5.5rem 0}
 <p><svg class="ic"><use href="#i-phone"/></svg><span><a href="tel:+263719618527">+263 719 618 527</a><br><a href="tel:+260776025370">+260 776 025 370</a><br><a href="tel:+263779952384">+263 779 952 384</a></span></p>
 <p><svg class="ic"><use href="#i-mail"/></svg><span><a href="mailto:admin@electrify.co.zw">admin@electrify.co.zw</a></span></p>
 <p><svg class="ic"><use href="#i-globe"/></svg><span>www.electrify.co.zw</span></p>
-<p><svg class="ic"><use href="#i-pin"/></svg><span>21 Banting Street, Mutare | Lusaka, Zambia</span></p>
+<p><svg class="ic"><use href="#i-pin"/></svg><span>Mutare, Zimbabwe<br>Lusaka, Zambia</span></p>
 </div>
+</div></section>
+<section id="location" class="tint"><div class="wrap">
+<div class="center intro"><h2>Find us in Mutare</h2><span class="bar"></span><p>We are based in Mutare, Zimbabwe. Message us on WhatsApp and we will arrange a visit or a call.</p></div>
+<div class="map"><iframe title="Map showing Mutare, Zimbabwe" src="https://maps.google.com/maps?q=Mutare%2C%20Zimbabwe&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<div class="row" style="justify-content:center;margin-top:1.4rem"><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Mutare%2C%20Zimbabwe" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg> Open in Google Maps</a></div>
 </div></section>
 </main>
 
-<footer><div class="wrap ft">
-<span>© 2026 Electrify Technologies. The Power of Imagination.</span>
-<a href="https://www.facebook.com/profile.php?id=100089633169763" target="_blank" rel="noopener">Facebook</a>
-</div></footer>
+<footer>
+<div class="wrap fx">
+<div class="fc"><span class="flogo">Electrify Technologies</span><p>The Power of Imagination. Software, AI monitoring and automation for businesses in Zimbabwe and across Africa.</p></div>
+<nav class="fc" aria-label="Solutions"><h4>Solutions</h4><ul>
+<li><a href="#spark-pos">Spark Point of Sale</a></li>
+<li><a href="#intelligence">Electrify Intelligence</a></li>
+<li><a href="#smart-home">Home automation</a></li>
+<li><a href="#package">3in1 Business Package</a></li>
+<li><a href="#hr">Facial recognition attendance</a></li>
+<li><a href="#schoolbucks">Schoolbucks</a></li>
+</ul></nav>
+<nav class="fc" aria-label="Company"><h4>Company</h4><ul>
+<li><a href="#solutions">Other services</a></li>
+<li><a href="#about">Contact</a></li>
+<li><a href="#location">Find us</a></li>
+<li><a href="https://www.facebook.com/profile.php?id=100089633169763" target="_blank" rel="noopener">Facebook</a></li>
+</ul></nav>
+<div class="fc"><h4>Contact</h4><ul>
+<li><a href="tel:+263719618527">+263 719 618 527</a></li>
+<li><a href="tel:+260776025370">+260 776 025 370</a></li>
+<li><a href="tel:+263779952384">+263 779 952 384</a></li>
+<li><a href="mailto:admin@electrify.co.zw">admin@electrify.co.zw</a></li>
+<li>Mutare, Zimbabwe</li>
+</ul></div>
+</div>
+<div class="fbw"><div class="wrap fbot"><span>© 2026 Electrify Technologies. All rights reserved.</span><span>www.electrify.co.zw</span></div></div>
+</footer>
 
 <a class="wa" href="https://wa.me/263719618527?text=Hello%20Electrify%20Technologies" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
 
@@ -381,7 +613,7 @@ section{padding:5.5rem 0}
 var L=document.getElementById('links'),B=document.getElementById('burger');
 B.onclick=function(){var o=L.classList.toggle('on');B.setAttribute('aria-expanded',o)};
 L.onclick=function(e){if(e.target.tagName==='A'){L.classList.remove('on');B.setAttribute('aria-expanded',false)}};
-var T=document.querySelectorAll('.fg>.f,.grid>.sv,.three>div,.qs>.qc,.ck>li,.hl>li,.sb>div,.food>div,.two>div,.center,.ct,.about>div,.zim');
+var T=document.querySelectorAll('.fg>.f,.grid>.sv,.three>div,.qs>.qc,.ck>li,.hl>li,.sb>div,.food>div,.two>div,.center,.ct,.about>div,.zim,.steps>li,.cmds>li,.map');
 T.forEach(function(el){var p=el.parentNode,i=Array.prototype.indexOf.call(p.children,el);el.classList.add('rv');el.style.setProperty('--d',(i%4)*.08+'s')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in');t.style.removeProperty('--d')},1200)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});T.forEach(function(el){io.observe(el)})}else{T.forEach(function(el){el.classList.add('in')})}
 </script>
