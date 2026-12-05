@@ -184,9 +184,26 @@ footer{background:#0f1450;color:#c7cdf0;padding-top:3rem;font-size:.9rem}
 .fbw{border-top:1px solid rgba(255,255,255,.12)}
 .fbot{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between;padding-top:1.2rem;padding-bottom:1.2rem;font-size:.82rem;color:#aab3e0}
 
+.links a.hot{color:var(--teal)}
+.links a.hot::after{content:"AI";margin-left:.4rem;background:var(--teal);color:#fff;font-size:.62rem;padding:.12rem .42rem;border-radius:99px;vertical-align:middle}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.6rem}
+.chips li{background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:700;font-size:.8rem;padding:.35rem .8rem;border-radius:99px;box-shadow:0 4px 12px -6px rgba(22,27,87,.25)}
+.qc.hot{background:var(--navy);border-color:var(--navy)}
+.qc.hot b{color:#fff}.qc.hot span{color:#c7cdf0}.qc.hot .ic{color:var(--teal2)}
+.ucs{display:grid;gap:1.1rem;margin-top:2.4rem;max-width:520px;margin-left:auto;margin-right:auto}
+.uc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:1.1rem;overflow:hidden;transition:transform .25s,border-color .25s}
+.uc:hover{transform:translateY(-4px);border-color:rgba(21,195,166,.6)}
+.uc .art{border-radius:0}
+.ub{padding:1.3rem}
+.ub h3{margin-bottom:.5rem}
+.ub p{font-size:.9rem}
+.tg{display:inline-block;font-size:.72rem;font-weight:800;color:#7ff0d9;background:rgba(21,195,166,.16);padding:.22rem .65rem;border-radius:99px;margin-bottom:.7rem}
+.sbl{background:#fff;border-radius:1rem;padding:.6rem}
+.sbl .art{border-radius:.8rem}
+.hero .blob{aspect-ratio:auto}
 /* tablet and up */
 @media(min-width:700px){
-.qs{grid-template-columns:repeat(3,1fr)}
+.qs{grid-template-columns:repeat(2,1fr)}
 .fg{grid-template-columns:repeat(2,1fr)}
 .grid{grid-template-columns:repeat(2,1fr)}
 .three{gap:1.2rem}
@@ -223,6 +240,10 @@ section{padding:5.5rem 0}
 .blk{margin-top:6rem}
 .fx{grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:3rem}
 .map{aspect-ratio:21/9}
+}
+@media(min-width:960px){
+.qs{grid-template-columns:repeat(4,1fr)}
+.ucs{grid-template-columns:repeat(3,1fr);max-width:none;gap:1.2rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .rv .bar{transform:none}}
 </style>
@@ -267,8 +288,8 @@ section{padding:5.5rem 0}
 <header><div class="wrap nav">
 <a href="#" class="logo" aria-label="Electrify Technologies home"><img src="logo.png" alt="" onerror="this.replaceWith(document.createTextNode('Electrify Technologies'))"></a>
 <ul class="links" id="links">
+<li><a href="#intelligence" class="hot">Intelligence</a></li>
 <li><a href="#spark-pos">Spark POS</a></li>
-<li><a href="#intelligence">Intelligence</a></li>
 <li><a href="#smart-home">Smart Home</a></li>
 <li><a href="#package">3in1 Package</a></li>
 <li><a href="#hr">HR &amp; Attendance</a></li>
@@ -282,59 +303,46 @@ section{padding:5.5rem 0}
 <section class="hero"><div class="wrap">
 <div>
 <span class="pill">Electrify Technologies, Mutare, Zimbabwe</span>
-<h1>Software that helps Zimbabwean businesses run properly.</h1>
-<p class="lead">We make Spark Point of Sale for shops and restaurants, build AI monitoring for CCTV and smart-home systems, create websites and WhatsApp chatbots, and supply HR and attendance software for companies and schools.</p>
+<h1>AI that watches, counts and protects your revenue.</h1>
+<p class="lead">Electrify Intelligence adds custom AI to the CCTV you already have: site monitoring, automatic counting and number plate recognition, with alerts in real time. We also build Spark POS, smart homes, websites and HR software.</p>
+<ul class="chips"><li>Site monitoring</li><li>Automatic counting</li><li>Number plate recognition</li></ul>
 <div class="row">
-<a class="btn" href="#spark-pos">See Spark POS</a>
-<a class="btn o" href="https://wa.me/263719618527?text=Hello%2C%20I%27d%20like%20a%20Spark%20POS%20demo" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> Ask for a demo</a>
+<a class="btn" href="#intelligence">Explore Electrify Intelligence</a>
+<a class="btn o" href="https://wa.me/263719618527?text=Hello%20Electrify%20Technologies%2C%20I%27d%20like%20to%20talk%20about%20Electrify%20Intelligence" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> Talk to us</a>
 </div>
 </div>
-<div class="blobbox"><i class="dot a"></i><i class="dot b"></i><img class="blob" src="spark-poster.png" alt="Spark Point of Sale with receipt printer, POS screen and restaurant ordering" fetchpriority="high"></div>
+<div class="blobbox"><i class="dot a"></i><i class="dot b"></i><svg class="blob" viewBox="0 0 560 380" role="img" aria-label="Electrify Intelligence: AI detections for phone use, number plate recognition and load counting on live CCTV">
+<defs><clipPath id="cph"><rect x="16" y="16" width="528" height="280" rx="10"/></clipPath></defs>
+<rect width="560" height="380" rx="18" fill="#0f1650"/>
+<g clip-path="url(#cph)">
+<rect x="16" y="16" width="528" height="280" fill="#1a2370"/>
+<path d="M110 16v190M250 16v190M390 16v190M520 16v190" stroke="#2a3694" stroke-width="2"/>
+<rect x="16" y="206" width="528" height="90" fill="#222d8c"/><path d="M16 206h528" stroke="#3342b0" stroke-width="2"/>
+<path d="M60 296 150 206M200 296 250 206M340 296 330 206M480 296 410 206" stroke="#2c3aa0" stroke-width="1.5"/>
+<circle cx="140" cy="132" r="13" fill="#dfe4ff"/><rect x="123" y="149" width="34" height="66" rx="15" fill="#4f6bff"/><rect x="153" y="158" width="8" height="14" rx="2" fill="#fff"/>
+<rect x="106" y="106" width="78" height="116" rx="6" fill="none" stroke="#15c3a6" stroke-width="2.5"/>
+<rect x="106" y="84" width="112" height="22" rx="5" fill="#15c3a6"/><text x="114" y="99" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Phone in use</text>
+<rect x="262" y="180" width="150" height="46" rx="14" fill="#5a74ff"/><rect x="287" y="156" width="96" height="34" rx="12" fill="#5a74ff"/>
+<rect x="296" y="164" width="36" height="20" rx="5" fill="#cfe9ff"/><rect x="338" y="164" width="36" height="20" rx="5" fill="#cfe9ff"/>
+<circle cx="294" cy="228" r="13" fill="#0f1650" stroke="#8fa0f5" stroke-width="2"/><circle cx="380" cy="228" r="13" fill="#0f1650" stroke="#8fa0f5" stroke-width="2"/>
+<rect x="318" y="204" width="40" height="15" rx="3" fill="#fff"/><text x="338" y="215" text-anchor="middle" fill="#161b57" font-size="9" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">AEF 2345</text>
+<rect x="250" y="148" width="174" height="98" rx="6" fill="none" stroke="#ffd166" stroke-width="2.5"/>
+<rect x="250" y="126" width="132" height="22" rx="5" fill="#ffd166"/><text x="258" y="141" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Plate recognised</text>
+<rect x="400" y="32" width="132" height="54" rx="10" fill="#fff"/><text x="412" y="52" fill="#6b7394" font-size="11" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Loads counted</text><text x="412" y="76" fill="#161b57" font-size="24" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">12</text>
+<rect x="16" y="16" width="528" height="3" fill="#15c3a6" opacity=".55"><animate attributeName="y" values="16;292;16" dur="6s" repeatCount="indefinite"/></rect>
+<rect x="28" y="26" width="150" height="24" rx="12" fill="#000" fill-opacity=".4"/><circle cx="43" cy="38" r="4.5" fill="#ff5a5a"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="54" y="42" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">LIVE · Camera 01</text>
+</g>
+<rect x="16" y="308" width="528" height="58" rx="12" fill="#fff"/>
+<circle cx="50" cy="337" r="16" fill="#15c3a6"/><text x="50" y="344" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">!</text>
+<text x="78" y="332" fill="#161b57" font-size="16" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Electrify Intelligence: alert sent</text>
+<text x="78" y="352" fill="#6b7394" font-size="13" font-family="Plus Jakarta Sans,sans-serif">Phone use detected · Camera 01 · just now</text>
+</svg></div>
 <div class="qs">
+<a class="qc hot" href="#intelligence"><svg class="ic"><use href="#i-eye"/></svg><div><b>Electrify Intelligence</b><span>AI monitoring, counting and plate recognition</span></div></a>
 <a class="qc" href="#spark-pos"><svg class="ic"><use href="#i-cart"/></svg><div><b>Spark Point of Sale</b><span>Sales, stock and accounting, ZIMRA ready</span></div></a>
-<a class="qc" href="#package"><svg class="ic"><use href="#i-globe"/></svg><div><b>3in1 Business Package</b><span>Website, WhatsApp chatbot and company emails</span></div></a>
+<a class="qc" href="#smart-home"><svg class="ic"><use href="#i-home"/></svg><div><b>Home automation</b><span>Control your home with your voice</span></div></a>
 <a class="qc" href="#hr"><svg class="ic"><use href="#i-face"/></svg><div><b>Facial Recognition Attendance</b><span>HR, payroll and attendance in one</span></div></a>
-</div>
-</div></section>
-
-<section id="spark-pos"><div class="wrap">
-<div class="center intro">
-<h2>Spark Point of Sale</h2>
-<span class="bar"></span>
-<p>Sales, stock and accounting in one system. If you run a retail shop, a supermarket, a boutique or a restaurant, Spark gives you one place to sell, count stock, print receipts and see how the business is really doing. When the internet drops, you keep serving, and everything syncs to the cloud once you’re back online.</p>
-<div class="zim"><svg class="ic"><use href="#i-shield"/></svg><div><b>ZIMRA fiscalisation: compliant and ready</b><span>Sell without worrying about the tax side.</span></div></div>
-<div class="row" style="justify-content:center">
-<a class="btn" href="https://wa.me/263719618527?text=I%27d%20like%20to%20know%20more%20about%20Spark%20POS" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> WhatsApp us</a>
-<a class="btn o" href="tel:+263719618527"><svg class="ic"><use href="#i-phone"/></svg> +263 719 618 527</a>
-</div>
-</div>
-
-<div class="fg">
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-cart"/></svg></span><div><h4>Fast &amp; Easy POS</h4><p>Process sales quickly</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-box"/></svg></span><div><h4>Inventory Management</h4><p>Track stock levels and movements</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-chart"/></svg></span><div><h4>Sales &amp; Financial Reports</h4><p>Monitor your performance</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-dollar"/></svg></span><div><h4>Debtors &amp; Creditors</h4><p>Keep track of money owed</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-users"/></svg></span><div><h4>Customer Management</h4><p>Build lasting relationships</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-print"/></svg></span><div><h4>Receipt Printing</h4><p>Professional receipts</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-food"/></svg></span><div><h4>Recipe Management</h4><p>Recipes for stock control and cost analysis</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-wifi"/></svg></span><div><h4>Offline Mode</h4><p>Keep serving, even offline</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-cloud"/></svg></span><div><h4>Cloud Synchronisation</h4><p>Access your data anytime</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-shield"/></svg></span><div><h4>ZIMRA Fiscalisation</h4><p>Compliant and ready</p></div></div>
-<div class="f"><span class="ib"><svg class="ic"><use href="#i-calc"/></svg></span><div><h4>Accounting &amp; Expenses</h4><p>Manage your finances easily</p></div></div>
-</div>
-
-<div class="food">
-<div>
-<h3>Running a restaurant or food business?</h3>
-<p>Spark also handles the orders that don’t come through the till, from the website to the kitchen to the delivery driver.</p>
-</div>
-<ul class="ck">
-<li><svg class="ic"><use href="#i-check"/></svg> Online ordering website</li>
-<li><svg class="ic"><use href="#i-check"/></svg> Kitchen order management</li>
-<li><svg class="ic"><use href="#i-check"/></svg> Delivery management</li>
-<li><svg class="ic"><use href="#i-check"/></svg> Live driver tracking</li>
-<li><svg class="ic"><use href="#i-check"/></svg> Online payments</li>
-</ul>
 </div>
 </div></section>
 
@@ -389,6 +397,37 @@ section{padding:5.5rem 0}
 <div class="f"><span class="ib"><svg class="ic"><use href="#i-alert"/></svg></span><div><h4>Real-time alerts</h4><p>Be told as it happens, not after reviewing footage</p></div></div>
 </div>
 
+<div class="center intro blk"><h2>Count it. Recognise it. Stop revenue leakage.</h2><span class="bar"></span><p>Monitoring is only the start. The same AI can count what matters and recognise what comes through your gate, so money stops slipping through the gaps.</p></div>
+<div class="ucs">
+<div class="uc"><svg class="art" viewBox="0 0 400 260" role="img" aria-label="Truck with AI load counter showing 12 loads" style="border-radius:0;box-shadow:none">
+<rect width="400" height="260" fill="#1a2370"/><rect y="196" width="400" height="64" fill="#222d8c"/><path d="M0 196h400" stroke="#3342b0" stroke-width="2"/><path d="M20 232h40M100 232h40M180 232h40M260 232h40M340 232h40" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+<path d="M100 150 120 108h120l20 42z" fill="#8a5a2b"/><rect x="92" y="130" width="176" height="52" rx="6" fill="#ffd166"/>
+<path d="M268 142h40l22 24v16h-62z" fill="#ffc233"/><path d="M276 148h26l14 16h-40z" fill="#cfe9ff"/>
+<circle cx="130" cy="188" r="15" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/><circle cx="196" cy="188" r="15" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/><circle cx="302" cy="188" r="15" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/>
+<rect x="80" y="86" width="266" height="118" rx="6" fill="none" stroke="#15c3a6" stroke-width="2.5"/>
+<rect x="80" y="64" width="124" height="22" rx="5" fill="#15c3a6"/><text x="88" y="79" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Truck detected</text>
+<rect x="16" y="16" width="136" height="42" rx="10" fill="#fff"/><text x="28" y="33" fill="#6b7394" font-size="11" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Loads counted</text><text x="28" y="52" fill="#161b57" font-size="18" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">12 today</text>
+</svg><div class="ub"><span class="tg">Mines, quarries and haulage</span><h3>Automatic load counting</h3><p>Count the loads a truck has done without a tally sheet. Every trip is counted by the model, so you know exactly how much has moved.</p></div></div>
+<div class="uc"><svg class="art" viewBox="0 0 400 260" role="img" aria-label="Hotel floor plan: 7 of 12 rooms occupied" style="border-radius:0;box-shadow:none">
+<rect width="400" height="260" fill="#1a2370"/>
+<rect x="60" y="30" width="280" height="168" rx="10" fill="#222d8c"/>
+<rect x="73" y="52" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="101" cy="66" r="6" fill="#fff"/><rect x="93" y="74" width="16" height="12" rx="6" fill="#fff"/><rect x="139" y="52" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="167" cy="66" r="6" fill="#fff"/><rect x="159" y="74" width="16" height="12" rx="6" fill="#fff"/><rect x="205" y="52" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="227" y="68" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="271" y="52" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="299" cy="66" r="6" fill="#fff"/><rect x="291" y="74" width="16" height="12" rx="6" fill="#fff"/><rect x="73" y="98" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="95" y="114" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="139" y="98" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="167" cy="112" r="6" fill="#fff"/><rect x="159" y="120" width="16" height="12" rx="6" fill="#fff"/><rect x="205" y="98" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="233" cy="112" r="6" fill="#fff"/><rect x="225" y="120" width="16" height="12" rx="6" fill="#fff"/><rect x="271" y="98" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="293" y="114" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="73" y="144" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="101" cy="158" r="6" fill="#fff"/><rect x="93" y="166" width="16" height="12" rx="6" fill="#fff"/><rect x="139" y="144" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="161" y="160" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="205" y="144" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="227" y="160" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="271" y="144" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="299" cy="158" r="6" fill="#fff"/><rect x="291" y="166" width="16" height="12" rx="6" fill="#fff"/>
+<rect x="73" y="212" width="254" height="34" rx="10" fill="#fff"/><text x="200" y="234" text-anchor="middle" fill="#161b57" font-size="14" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Rooms occupied today: 7 of 12</text>
+</svg><div class="ub"><span class="tg">Hotels and lodges</span><h3>Room occupancy tracking</h3><p>A model that knows when a room has been occupied and counts every occupation. You see the real numbers and avoid revenue leakage.</p></div></div>
+<div class="uc"><svg class="art" viewBox="0 0 400 260" role="img" aria-label="Car with number plate recognised and parking ticket issued automatically" style="border-radius:0;box-shadow:none">
+<rect width="400" height="260" fill="#1a2370"/><rect y="176" width="400" height="84" fill="#222d8c"/><path d="M0 176h400" stroke="#3342b0" stroke-width="2"/>
+<path d="M78 176 52 260M322 176 348 260" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="106" y="116" width="188" height="56" rx="18" fill="#5a74ff"/><rect x="140" y="86" width="120" height="42" rx="14" fill="#5a74ff"/>
+<rect x="152" y="96" width="44" height="24" rx="6" fill="#cfe9ff"/><rect x="204" y="96" width="44" height="24" rx="6" fill="#cfe9ff"/>
+<circle cx="146" cy="174" r="16" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/><circle cx="254" cy="174" r="16" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/>
+<rect x="172" y="142" width="56" height="20" rx="4" fill="#fff"/><text x="200" y="157" text-anchor="middle" fill="#161b57" font-size="12" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">ABC 1234</text>
+<rect x="162" y="134" width="76" height="36" rx="5" fill="none" stroke="#15c3a6" stroke-width="3"/>
+<rect x="140" y="196" width="120" height="22" rx="5" fill="#15c3a6"/><text x="150" y="211" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Plate recognised</text>
+<rect x="238" y="16" width="146" height="60" rx="10" fill="#fff"/><circle cx="262" cy="46" r="11" fill="#15c3a6"/><path d="M257 46l4 4 8-8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="280" y="42" fill="#6b7394" font-size="11" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Parking ticket</text><text x="280" y="60" fill="#161b57" font-size="12" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Issued automatically</text>
+</svg><div class="ub"><span class="tg">City councils and parking</span><h3>Number plate recognition</h3><p>Models that read number plates for automated parking and automated ticketing. Councils collect the revenue they are owed and can put it back into the city.</p></div></div>
+</div>
+
 <div class="two rev blk">
 <div class="picwrap"><svg class="art" viewBox="0 0 560 380" role="img" aria-label="Mine site at night with AI detections: restricted room and tank emptied after hours">
 <defs><clipPath id="cp2"><rect x="16" y="16" width="528" height="280" rx="10"/></clipPath><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1040"/><stop offset="1" stop-color="#1d2988"/></linearGradient></defs>
@@ -437,6 +476,50 @@ section{padding:5.5rem 0}
 <li><b>We build your model</b><span>Custom AI made for your site and added to your existing CCTV.</span></li>
 <li><b>It watches, you get alerted</b><span>Every camera is monitored and you are alerted in real time.</span></li>
 </ol>
+</div></section>
+
+<section id="spark-pos"><div class="wrap">
+<div class="two">
+<div>
+<h2>Spark Point of Sale</h2>
+<span class="bar"></span>
+<p>Sales, stock and accounting in one system. If you run a retail shop, a supermarket, a boutique or a restaurant, Spark gives you one place to sell, count stock, print receipts and see how the business is really doing. When the internet drops, you keep serving, and everything syncs to the cloud once you’re back online.</p>
+<div class="zim" style="margin:1.4rem 0"><svg class="ic"><use href="#i-shield"/></svg><div><b>ZIMRA fiscalisation: compliant and ready</b><span>Sell without worrying about the tax side.</span></div></div>
+<div class="row">
+<a class="btn" href="https://wa.me/263719618527?text=I%27d%20like%20to%20know%20more%20about%20Spark%20POS" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> WhatsApp us</a>
+<a class="btn o" href="tel:+263719618527"><svg class="ic"><use href="#i-phone"/></svg> +263 719 618 527</a>
+</div>
+</div>
+<div class="picwrap"><img class="pic" src="spark-poster.png" alt="Spark Point of Sale with receipt printer, POS screen and restaurant ordering" loading="lazy"></div>
+</div>
+
+<div class="fg">
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-cart"/></svg></span><div><h4>Fast &amp; Easy POS</h4><p>Process sales quickly</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-box"/></svg></span><div><h4>Inventory Management</h4><p>Track stock levels and movements</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-chart"/></svg></span><div><h4>Sales &amp; Financial Reports</h4><p>Monitor your performance</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-dollar"/></svg></span><div><h4>Debtors &amp; Creditors</h4><p>Keep track of money owed</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-users"/></svg></span><div><h4>Customer Management</h4><p>Build lasting relationships</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-print"/></svg></span><div><h4>Receipt Printing</h4><p>Professional receipts</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-food"/></svg></span><div><h4>Recipe Management</h4><p>Recipes for stock control and cost analysis</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-wifi"/></svg></span><div><h4>Offline Mode</h4><p>Keep serving, even offline</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-cloud"/></svg></span><div><h4>Cloud Synchronisation</h4><p>Access your data anytime</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-shield"/></svg></span><div><h4>ZIMRA Fiscalisation</h4><p>Compliant and ready</p></div></div>
+<div class="f"><span class="ib"><svg class="ic"><use href="#i-calc"/></svg></span><div><h4>Accounting &amp; Expenses</h4><p>Manage your finances easily</p></div></div>
+</div>
+
+<div class="food">
+<div>
+<h3>Running a restaurant or food business?</h3>
+<p>Spark also handles the orders that don’t come through the till, from the website to the kitchen to the delivery driver.</p>
+</div>
+<ul class="ck">
+<li><svg class="ic"><use href="#i-check"/></svg> Online ordering website</li>
+<li><svg class="ic"><use href="#i-check"/></svg> Kitchen order management</li>
+<li><svg class="ic"><use href="#i-check"/></svg> Delivery management</li>
+<li><svg class="ic"><use href="#i-check"/></svg> Live driver tracking</li>
+<li><svg class="ic"><use href="#i-check"/></svg> Online payments</li>
+</ul>
+</div>
 </div></section>
 
 <section id="smart-home" class="tint"><div class="wrap two">
@@ -541,7 +624,24 @@ section{padding:5.5rem 0}
 </ul>
 <a class="btn" href="https://wa.me/263719618527?text=Hello%2C%20I%20am%20interested%20in%20the%20upcoming%20Schoolbucks%20platform" target="_blank" rel="noopener">Ask about Schoolbucks</a>
 </div>
-<div class="sbl"><img src="sb.png" alt="Schoolbucks logo" onerror="this.remove()"><b>Schoolbucks</b></div>
+<div class="sbl"><svg class="art" viewBox="0 0 360 290" role="img" aria-label="School backpack with coins beside a phone showing a rewards wallet" style="box-shadow:none;border-radius:1rem">
+<rect width="360" height="290" rx="16" fill="#eaf4fb"/>
+<circle cx="70" cy="250" r="90" fill="#d4f3ec" opacity=".8"/><circle cx="330" cy="30" r="50" fill="#fde6e6"/>
+<ellipse cx="108" cy="266" rx="74" ry="8" fill="#161b57" opacity=".1"/>
+<rect x="30" y="122" width="14" height="60" rx="7" fill="#161b57"/><rect x="172" y="122" width="14" height="60" rx="7" fill="#161b57"/>
+<path d="M86 86V70a22 22 0 0 1 44 0v16" fill="none" stroke="#161b57" stroke-width="7" stroke-linecap="round"/>
+<rect x="40" y="84" width="136" height="172" rx="40" fill="#2d4de0"/>
+<rect x="60" y="170" width="96" height="70" rx="18" fill="#15c3a6"/><path d="M72 192h72" stroke="#0a9a83" stroke-width="3" stroke-linecap="round"/><rect x="100" y="198" width="16" height="10" rx="3" fill="#0a9a83"/>
+<circle cx="108" cy="130" r="22" fill="#ffd166" stroke="#f0b429" stroke-width="4"/><text x="108" y="139" text-anchor="middle" fill="#161b57" font-size="24" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">$</text>
+<circle cx="196" cy="60" r="12" fill="#ffd166" stroke="#f0b429" stroke-width="3"><animate attributeName="cy" values="60;50;60" dur="3s" repeatCount="indefinite"/></circle>
+<circle cx="188" cy="244" r="11" fill="#ffd166" stroke="#f0b429" stroke-width="3"/><circle cx="200" cy="256" r="11" fill="#ffd166" stroke="#f0b429" stroke-width="3"/>
+<rect x="216" y="48" width="126" height="206" rx="20" fill="#0f1650"/><rect x="224" y="62" width="110" height="178" rx="12" fill="#fff"/>
+<text x="236" y="86" fill="#6b7394" font-size="11" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Wallet</text>
+<text x="236" y="112" fill="#161b57" font-size="24" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">$12.40</text>
+<rect x="236" y="124" width="86" height="24" rx="12" fill="#0a9a83"/><text x="279" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Withdraw</text>
+<rect x="236" y="160" width="86" height="28" rx="8" fill="#eaf4fb"/><text x="244" y="178" fill="#161b57" font-size="10" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Offer done  +$0.50</text>
+<rect x="236" y="194" width="86" height="28" rx="8" fill="#eaf4fb"/><text x="244" y="212" fill="#161b57" font-size="10" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Referral  +$1.00</text>
+</svg></div>
 </div>
 </div></section>
 
@@ -613,7 +713,7 @@ section{padding:5.5rem 0}
 var L=document.getElementById('links'),B=document.getElementById('burger');
 B.onclick=function(){var o=L.classList.toggle('on');B.setAttribute('aria-expanded',o)};
 L.onclick=function(e){if(e.target.tagName==='A'){L.classList.remove('on');B.setAttribute('aria-expanded',false)}};
-var T=document.querySelectorAll('.fg>.f,.grid>.sv,.three>div,.qs>.qc,.ck>li,.hl>li,.sb>div,.food>div,.two>div,.center,.ct,.about>div,.zim,.steps>li,.cmds>li,.map');
+var T=document.querySelectorAll('.fg>.f,.grid>.sv,.three>div,.qs>.qc,.ck>li,.hl>li,.sb>div,.food>div,.two>div,.center,.ct,.about>div,.zim,.steps>li,.cmds>li,.map,.uc');
 T.forEach(function(el){var p=el.parentNode,i=Array.prototype.indexOf.call(p.children,el);el.classList.add('rv');el.style.setProperty('--d',(i%4)*.08+'s')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in');t.style.removeProperty('--d')},1200)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});T.forEach(function(el){io.observe(el)})}else{T.forEach(function(el){el.classList.add('in')})}
 </script>
