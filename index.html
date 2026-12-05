@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Domine:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
 <style>
 :root{--navy:#161b57;--teal:#0a9a83;--teal2:#15c3a6;--blue:#2d4de0;--pink:#ff9d9d;--ice:#eef5fa;--mint:#e6f8f4;--ink:#4a5173;--line:#e3e9f2;--shadow:0 10px 30px -12px rgba(22,27,87,.22)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -56,10 +57,37 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-
 .hero{position:relative;padding:2.5rem 0 3rem;background:radial-gradient(ellipse at 85% 0%,var(--ice) 0%,#fff 65%)}
 .hero .wrap{display:grid;gap:2.2rem;align-items:center}
 .pill{display:inline-block;background:var(--mint);color:#08806c;font-weight:800;font-size:.8rem;padding:.35rem .9rem;border-radius:99px;margin-bottom:1rem}
-.blobbox{position:relative;max-width:560px;margin:0 auto;width:100%;padding:0 0 1.2rem 1.2rem}
-.blobbox::before{content:"";position:absolute;left:0;bottom:0;right:1.2rem;top:1.2rem;background:var(--teal2);border-radius:58% 42% 52% 48%/48% 56% 44% 52%}
-.blobbox::after{content:"";position:absolute;right:-.2rem;top:-.4rem;width:70px;height:70px;border-radius:50%;background:var(--pink);opacity:.85;z-index:0}
-.blob{position:relative;z-index:1;width:100%;aspect-ratio:1/.85;object-fit:cover;border-radius:46% 54% 42% 58%/54% 44% 56% 46%;background:#fff;border:6px solid #fff;box-shadow:var(--shadow)}
+.blobbox{position:relative;max-width:580px;margin:0 auto;width:100%;padding:1.4rem}
+.blobbox::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--teal2),#5fe0c8);border-radius:58% 42% 52% 48%/48% 56% 44% 52%;animation:morph 9s ease-in-out infinite alternate}
+.blobbox::after{content:"";position:absolute;right:-.2rem;top:-.4rem;width:70px;height:70px;border-radius:50%;background:var(--pink);opacity:.9;animation:bob 5s ease-in-out infinite}
+.blob{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:1.1rem;background:#fff;border:5px solid #fff;box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite}
+.dot{position:absolute;z-index:2;border-radius:50%;pointer-events:none}
+.dot.a{width:22px;height:22px;background:var(--blue);left:-.2rem;bottom:2.4rem;animation:bob 4s ease-in-out infinite .5s}
+.dot.b{width:14px;height:14px;background:var(--pink);right:1rem;bottom:-.2rem;animation:bob 3.5s ease-in-out infinite 1s}
+@keyframes morph{0%{border-radius:58% 42% 52% 48%/48% 56% 44% 52%;transform:rotate(0)}100%{border-radius:42% 58% 46% 54%/56% 44% 56% 44%;transform:rotate(6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-22px)}}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.hero::before{width:260px;height:260px;left:-90px;top:60%;background:var(--mint);opacity:.8;animation:drift 12s ease-in-out infinite}
+.hero::after{width:140px;height:140px;right:8%;top:6%;background:#fde6e6;animation:drift 9s ease-in-out infinite reverse}
+.hero .wrap{position:relative;z-index:1}
+.hero .pill,.hero h1,.hero .lead,.hero .row{animation:up .8s both}
+.hero h1{animation-delay:.1s}.hero .lead{animation-delay:.2s}.hero .row{animation-delay:.3s}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv .bar{transform:scaleX(0);transition:transform .8s ease .35s}
+.js .rv.in .bar{transform:none}
+.f .ib,.sv .ib{transition:transform .3s,background .3s,color .3s}
+.f:hover .ib,.sv:hover .ib{transform:rotate(-8deg) scale(1.1);background:var(--blue);color:#fff}
+.f,.sv{transition:transform .25s,box-shadow .25s}
+.f:hover,.sv:hover{transform:translateY(-4px);box-shadow:0 18px 36px -14px rgba(22,27,87,.3)}
+.pic{transition:transform .4s}
+.pic:hover{transform:scale(1.02) rotate(-.5deg)}
+.pill{position:relative}
+.tag{animation:bob 3s ease-in-out infinite}
+.zim .ic{animation:bob 3s ease-in-out infinite}
 .qs{display:grid;gap:.8rem;margin-top:2.2rem}
 .qc{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;background:#fff;border-radius:.9rem;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .2s}
 .qc:hover{transform:translateY(-3px)}
@@ -118,7 +146,7 @@ section{padding:3.5rem 0}
 footer{background:var(--navy);color:#c7cdf0;padding:1.8rem 0;font-size:.85rem}
 .ft{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;align-items:center}
 footer a{color:#fff;font-weight:700}
-.wa{position:fixed;right:1rem;bottom:1rem;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45)}
+.wa{position:fixed;right:1rem;bottom:1rem;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);animation:ring 2s ease-out infinite}
 .wa .ic{width:28px;height:28px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
@@ -150,7 +178,7 @@ section{padding:5.5rem 0}
 .grid{grid-template-columns:repeat(3,1fr);gap:1.2rem}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.js .rv .bar{transform:none}}
 </style>
 </head>
 <body>
@@ -207,7 +235,7 @@ section{padding:5.5rem 0}
 <a class="btn o" href="https://wa.me/263719618527?text=Hello%2C%20I%27d%20like%20a%20Spark%20POS%20demo" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> Ask for a demo</a>
 </div>
 </div>
-<div class="blobbox"><img class="blob" src="spark-poster.png" alt="Spark Point of Sale with receipt printer, POS screen and restaurant ordering" fetchpriority="high"></div>
+<div class="blobbox"><i class="dot a"></i><i class="dot b"></i><img class="blob" src="spark-poster.png" alt="Spark Point of Sale with receipt printer, POS screen and restaurant ordering" fetchpriority="high"></div>
 <div class="qs">
 <a class="qc" href="#spark-pos"><svg class="ic"><use href="#i-cart"/></svg><div><b>Spark Point of Sale</b><span>Sales, stock and accounting, ZIMRA ready</span></div></a>
 <a class="qc" href="#package"><svg class="ic"><use href="#i-globe"/></svg><div><b>3in1 Business Package</b><span>Website, WhatsApp chatbot and company emails</span></div></a>
@@ -353,6 +381,9 @@ section{padding:5.5rem 0}
 var L=document.getElementById('links'),B=document.getElementById('burger');
 B.onclick=function(){var o=L.classList.toggle('on');B.setAttribute('aria-expanded',o)};
 L.onclick=function(e){if(e.target.tagName==='A'){L.classList.remove('on');B.setAttribute('aria-expanded',false)}};
+var T=document.querySelectorAll('.fg>.f,.grid>.sv,.three>div,.qs>.qc,.ck>li,.hl>li,.sb>div,.food>div,.two>div,.center,.ct,.about>div,.zim');
+T.forEach(function(el){var p=el.parentNode,i=Array.prototype.indexOf.call(p.children,el);el.classList.add('rv');el.style.setProperty('--d',(i%4)*.08+'s')});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in');t.style.removeProperty('--d')},1200)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});T.forEach(function(el){io.observe(el)})}else{T.forEach(function(el){el.classList.add('in')})}
 </script>
 </body>
 </html>
