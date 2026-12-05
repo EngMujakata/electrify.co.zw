@@ -16,6 +16,10 @@
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.65;overflow-x:hidden;-webkit-text-size-adjust:100%}
 img{max-width:100%;display:block}
+h1,h2,h3,h4,p,li,span,b,a{overflow-wrap:break-word;min-width:0}
+body{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+svg{max-width:100%}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
 .ic{width:1.25em;height:1.25em;flex:none;vertical-align:middle}
@@ -33,7 +37,7 @@ h4{color:var(--navy);font-size:.98rem;line-height:1.3}
 .center .bar{margin:1rem auto 1.2rem}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.6rem;border-radius:.6rem;font-weight:800;font-size:.9rem;letter-spacing:.01em;background:var(--teal);color:#fff;border:2px solid var(--teal);transition:background .2s,transform .2s;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.5rem;min-height:48px;max-width:100%;padding:.75rem 1.6rem;border-radius:.6rem;font-weight:800;font-size:.9rem;letter-spacing:.01em;background:var(--teal);color:#fff;border:2px solid var(--teal);transition:background .2s,transform .2s;cursor:pointer}
 .btn:hover{background:#08806c;border-color:#08806c;transform:translateY(-2px)}
 .btn.o{background:#fff;color:var(--teal)}
 .btn.o:hover{background:var(--mint);color:#08806c}
@@ -49,7 +53,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-
 .links.on{display:block}
 .links a{display:block;padding:.85rem 0;font-weight:700;font-size:.95rem;color:var(--navy);border-bottom:1px solid var(--line)}
 .links li:last-child a{border:0}
-.nav>.btn{display:none}
+.nav>.btn{display:none;white-space:nowrap}
 .burger{width:46px;height:46px;border:1px solid var(--line);border-radius:.6rem;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .burger .ic{width:24px;height:24px}
 
@@ -58,16 +62,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-
 .hero .wrap{display:grid;gap:2.2rem;align-items:center}
 .pill{display:inline-block;background:var(--mint);color:#08806c;font-weight:800;font-size:.8rem;padding:.35rem .9rem;border-radius:99px;margin-bottom:1rem}
 .blobbox{position:relative;max-width:580px;margin:0 auto;width:100%;padding:1.4rem}
-.blobbox::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--teal2),#5fe0c8);border-radius:58% 42% 52% 48%/48% 56% 44% 52%;animation:morph 9s ease-in-out infinite alternate}
+.blobbox::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--teal2),#5fe0c8);border-radius:58% 42% 52% 48%/48% 56% 44% 52%;animation:morph 9s ease-in-out infinite alternate;will-change:transform}
 .blobbox::after{content:"";position:absolute;right:-.2rem;top:-.4rem;width:70px;height:70px;border-radius:50%;background:var(--pink);opacity:.9;animation:bob 5s ease-in-out infinite}
 .blob{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:1.1rem;background:#fff;border:5px solid #fff;box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite}
 .dot{position:absolute;z-index:2;border-radius:50%;pointer-events:none}
 .dot.a{width:22px;height:22px;background:var(--blue);left:-.2rem;bottom:2.4rem;animation:bob 4s ease-in-out infinite .5s}
 .dot.b{width:14px;height:14px;background:var(--pink);right:1rem;bottom:-.2rem;animation:bob 3.5s ease-in-out infinite 1s}
-@keyframes morph{0%{border-radius:58% 42% 52% 48%/48% 56% 44% 52%;transform:rotate(0)}100%{border-radius:42% 58% 46% 54%/56% 44% 56% 44%;transform:rotate(6deg)}}
+@keyframes morph{0%{transform:rotate(0) scale(1)}100%{transform:rotate(8deg) scale(1.05)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 18px rgba(37,211,102,0)}}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-22px)}}
 .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
 .hero::before{width:260px;height:260px;left:-90px;top:60%;background:var(--mint);opacity:.8;animation:drift 12s ease-in-out infinite}
@@ -86,8 +89,6 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-
 .pic{transition:transform .4s}
 .pic:hover{transform:scale(1.02) rotate(-.5deg)}
 .pill{position:relative}
-.tag{animation:bob 3s ease-in-out infinite}
-.zim .ic{animation:bob 3s ease-in-out infinite}
 .qs{display:grid;gap:.8rem;margin-top:2.2rem}
 .qc{display:flex;align-items:center;gap:.9rem;padding:1rem 1.1rem;background:#fff;border-radius:.9rem;box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .2s}
 .qc:hover{transform:translateY(-3px)}
@@ -143,7 +144,9 @@ section{padding:3.5rem 0}
 .ct p{display:flex;gap:.8rem;color:var(--navy);font-weight:600;font-size:.95rem;margin-bottom:.9rem;word-break:break-word}
 .ct .ic{color:var(--teal);margin-top:.15rem}
 .ct a:hover{text-decoration:underline}
-.wa{position:fixed;right:1rem;bottom:1rem;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45);animation:ring 2s ease-out infinite}
+.wa{position:fixed;right:1rem;bottom:1rem;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(37,211,102,.45)}
+.wa::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;pointer-events:none;animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
 .wa .ic{width:28px;height:28px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
@@ -201,6 +204,11 @@ footer{background:#0f1450;color:#c7cdf0;padding-top:3rem;font-size:.9rem}
 .sbl{background:#fff;border-radius:1rem;padding:.6rem}
 .sbl .art{border-radius:.8rem}
 .hero .blob{aspect-ratio:auto}
+.off *,.off::before,.off::after,.off .blobbox::before,.off .blobbox::after{animation-play-state:paused!important}
+.vo{position:fixed;left:1rem;bottom:1rem;z-index:60;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--navy);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(22,27,87,.25);cursor:pointer}
+.vo .ic{width:26px;height:26px}
+.vo.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.vo[hidden]{display:none}
 /* tablet and up */
 @media(min-width:700px){
 .qs{grid-template-columns:repeat(2,1fr)}
@@ -282,6 +290,7 @@ section{padding:5.5rem 0}
 <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 2l9 7.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
 </defs>
 </svg>
 
@@ -321,17 +330,17 @@ section{padding:5.5rem 0}
 <path d="M60 296 150 206M200 296 250 206M340 296 330 206M480 296 410 206" stroke="#2c3aa0" stroke-width="1.5"/>
 <circle cx="140" cy="132" r="13" fill="#dfe4ff"/><rect x="123" y="149" width="34" height="66" rx="15" fill="#4f6bff"/><rect x="153" y="158" width="8" height="14" rx="2" fill="#fff"/>
 <rect x="106" y="106" width="78" height="116" rx="6" fill="none" stroke="#15c3a6" stroke-width="2.5"/>
-<rect x="106" y="84" width="112" height="22" rx="5" fill="#15c3a6"/><text x="114" y="99" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Phone in use</text>
+<rect x="106" y="84" width="106" height="22" rx="5" fill="#15c3a6"/><text x="116" y="99" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="86" lengthAdjust="spacingAndGlyphs">Phone in use</text>
 <rect x="262" y="180" width="150" height="46" rx="14" fill="#5a74ff"/><rect x="287" y="156" width="96" height="34" rx="12" fill="#5a74ff"/>
 <rect x="296" y="164" width="36" height="20" rx="5" fill="#cfe9ff"/><rect x="338" y="164" width="36" height="20" rx="5" fill="#cfe9ff"/>
 <circle cx="294" cy="228" r="13" fill="#0f1650" stroke="#8fa0f5" stroke-width="2"/><circle cx="380" cy="228" r="13" fill="#0f1650" stroke="#8fa0f5" stroke-width="2"/>
-<rect x="318" y="204" width="40" height="15" rx="3" fill="#fff"/><text x="338" y="215" text-anchor="middle" fill="#161b57" font-size="9" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">AEF 2345</text>
+<rect x="313" y="204" width="50" height="15" rx="3" fill="#fff"/><text x="338" y="215" text-anchor="middle" fill="#161b57" font-size="8" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" textLength="38" lengthAdjust="spacingAndGlyphs">AEF 2345</text>
 <rect x="250" y="148" width="174" height="98" rx="6" fill="none" stroke="#ffd166" stroke-width="2.5"/>
-<rect x="250" y="126" width="132" height="22" rx="5" fill="#ffd166"/><text x="258" y="141" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Plate recognised</text>
+<rect x="250" y="126" width="135" height="22" rx="5" fill="#ffd166"/><text x="260" y="141" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="115" lengthAdjust="spacingAndGlyphs">Plate recognised</text>
 <rect x="400" y="32" width="132" height="54" rx="10" fill="#fff"/><text x="412" y="52" fill="#6b7394" font-size="11" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Loads counted</text><text x="412" y="76" fill="#161b57" font-size="24" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">12</text>
 <rect x="16" y="16" width="528" height="3" fill="#15c3a6" opacity=".55"><animate attributeName="y" values="16;292;16" dur="6s" repeatCount="indefinite"/></rect>
 <rect x="28" y="26" width="150" height="24" rx="12" fill="#000" fill-opacity=".4"/><circle cx="43" cy="38" r="4.5" fill="#ff5a5a"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
-<text x="54" y="42" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">LIVE · Camera 01</text>
+<text x="54" y="42" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="112" lengthAdjust="spacingAndGlyphs">LIVE · Camera 01</text>
 </g>
 <rect x="16" y="308" width="528" height="58" rx="12" fill="#fff"/>
 <circle cx="50" cy="337" r="16" fill="#15c3a6"/><text x="50" y="344" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">!</text>
@@ -370,16 +379,16 @@ section{padding:5.5rem 0}
 <rect x="372" y="224" width="150" height="62" rx="4" fill="#ff9d9d" fill-opacity=".14" stroke="#ff9d9d" stroke-width="2" stroke-dasharray="6 5"/>
 <circle cx="150" cy="132" r="13" fill="#dfe4ff"/><rect x="133" y="149" width="34" height="66" rx="15" fill="#4f6bff"/><rect x="163" y="158" width="8" height="14" rx="2" fill="#fff"/>
 <rect x="116" y="106" width="78" height="116" rx="6" fill="none" stroke="#15c3a6" stroke-width="2.5"/>
-<rect x="116" y="84" width="112" height="22" rx="5" fill="#15c3a6"/><text x="124" y="99" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Phone in use</text>
+<rect x="116" y="84" width="106" height="22" rx="5" fill="#15c3a6"/><text x="126" y="99" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="86" lengthAdjust="spacingAndGlyphs">Phone in use</text>
 <circle cx="290" cy="140" r="13" fill="#dfe4ff"/><rect x="273" y="157" width="34" height="58" rx="15" fill="#7a8cff"/>
 <rect x="256" y="114" width="68" height="108" rx="6" fill="none" stroke="#ffd166" stroke-width="2.5"/>
-<rect x="256" y="92" width="142" height="22" rx="5" fill="#ffd166"/><text x="264" y="107" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Standing over 1 min</text>
+<rect x="256" y="92" width="157" height="22" rx="5" fill="#ffd166"/><text x="266" y="107" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="137" lengthAdjust="spacingAndGlyphs">Standing over 1 min</text>
 <circle cx="448" cy="150" r="13" fill="#dfe4ff"/><rect x="431" y="167" width="34" height="52" rx="15" fill="#5a74ff"/>
 <rect x="414" y="124" width="68" height="104" rx="6" fill="none" stroke="#ff9d9d" stroke-width="2.5"/>
-<rect x="364" y="102" width="170" height="22" rx="5" fill="#ff9d9d"/><text x="372" y="117" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Restricted zone entered</text>
+<rect x="348" y="102" width="186" height="22" rx="5" fill="#ff9d9d"/><text x="358" y="117" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="166" lengthAdjust="spacingAndGlyphs">Restricted zone entered</text>
 <rect x="16" y="16" width="528" height="3" fill="#15c3a6" opacity=".55"><animate attributeName="y" values="16;292;16" dur="6s" repeatCount="indefinite"/></rect>
 <rect x="28" y="26" width="150" height="24" rx="12" fill="#000" fill-opacity=".4"/><circle cx="43" cy="38" r="4.5" fill="#ff5a5a"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
-<text x="54" y="42" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">LIVE · Camera 03</text>
+<text x="54" y="42" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="112" lengthAdjust="spacingAndGlyphs">LIVE · Camera 03</text>
 </g>
 <rect x="16" y="308" width="528" height="58" rx="12" fill="#fff"/>
 <circle cx="50" cy="337" r="16" fill="#ff9d9d"/><text x="50" y="344" text-anchor="middle" fill="#161b57" font-size="20" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">!</text>
@@ -405,14 +414,14 @@ section{padding:5.5rem 0}
 <path d="M268 142h40l22 24v16h-62z" fill="#ffc233"/><path d="M276 148h26l14 16h-40z" fill="#cfe9ff"/>
 <circle cx="130" cy="188" r="15" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/><circle cx="196" cy="188" r="15" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/><circle cx="302" cy="188" r="15" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/>
 <rect x="80" y="86" width="266" height="118" rx="6" fill="none" stroke="#15c3a6" stroke-width="2.5"/>
-<rect x="80" y="64" width="124" height="22" rx="5" fill="#15c3a6"/><text x="88" y="79" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Truck detected</text>
+<rect x="80" y="64" width="121" height="22" rx="5" fill="#15c3a6"/><text x="90" y="79" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="101" lengthAdjust="spacingAndGlyphs">Truck detected</text>
 <rect x="16" y="16" width="136" height="42" rx="10" fill="#fff"/><text x="28" y="33" fill="#6b7394" font-size="11" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Loads counted</text><text x="28" y="52" fill="#161b57" font-size="18" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">12 today</text>
 </svg><div class="ub"><span class="tg">Mines, quarries and haulage</span><h3>Automatic load counting</h3><p>Count the loads a truck has done without a tally sheet. Every trip is counted by the model, so you know exactly how much has moved.</p></div></div>
 <div class="uc"><svg class="art" viewBox="0 0 400 260" role="img" aria-label="Hotel floor plan: 7 of 12 rooms occupied" style="border-radius:0;box-shadow:none">
 <rect width="400" height="260" fill="#1a2370"/>
 <rect x="60" y="30" width="280" height="168" rx="10" fill="#222d8c"/>
 <rect x="73" y="52" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="101" cy="66" r="6" fill="#fff"/><rect x="93" y="74" width="16" height="12" rx="6" fill="#fff"/><rect x="139" y="52" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="167" cy="66" r="6" fill="#fff"/><rect x="159" y="74" width="16" height="12" rx="6" fill="#fff"/><rect x="205" y="52" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="227" y="68" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="271" y="52" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="299" cy="66" r="6" fill="#fff"/><rect x="291" y="74" width="16" height="12" rx="6" fill="#fff"/><rect x="73" y="98" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="95" y="114" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="139" y="98" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="167" cy="112" r="6" fill="#fff"/><rect x="159" y="120" width="16" height="12" rx="6" fill="#fff"/><rect x="205" y="98" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="233" cy="112" r="6" fill="#fff"/><rect x="225" y="120" width="16" height="12" rx="6" fill="#fff"/><rect x="271" y="98" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="293" y="114" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="73" y="144" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="101" cy="158" r="6" fill="#fff"/><rect x="93" y="166" width="16" height="12" rx="6" fill="#fff"/><rect x="139" y="144" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="161" y="160" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="205" y="144" width="56" height="38" rx="6" fill="#2e3ba8"/><rect x="227" y="160" width="12" height="6" rx="3" fill="#4a5ac4"/><rect x="271" y="144" width="56" height="38" rx="6" fill="#15c3a6"/><circle cx="299" cy="158" r="6" fill="#fff"/><rect x="291" y="166" width="16" height="12" rx="6" fill="#fff"/>
-<rect x="73" y="212" width="254" height="34" rx="10" fill="#fff"/><text x="200" y="234" text-anchor="middle" fill="#161b57" font-size="14" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Rooms occupied today: 7 of 12</text>
+<rect x="73" y="212" width="254" height="34" rx="10" fill="#fff"/><text x="200" y="234" text-anchor="middle" fill="#161b57" font-size="13" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" textLength="222" lengthAdjust="spacingAndGlyphs">Rooms occupied today: 7 of 12</text>
 </svg><div class="ub"><span class="tg">Hotels and lodges</span><h3>Room occupancy tracking</h3><p>A model that knows when a room has been occupied and counts every occupation. You see the real numbers and avoid revenue leakage.</p></div></div>
 <div class="uc"><svg class="art" viewBox="0 0 400 260" role="img" aria-label="Car with number plate recognised and parking ticket issued automatically" style="border-radius:0;box-shadow:none">
 <rect width="400" height="260" fill="#1a2370"/><rect y="176" width="400" height="84" fill="#222d8c"/><path d="M0 176h400" stroke="#3342b0" stroke-width="2"/>
@@ -420,11 +429,11 @@ section{padding:5.5rem 0}
 <rect x="106" y="116" width="188" height="56" rx="18" fill="#5a74ff"/><rect x="140" y="86" width="120" height="42" rx="14" fill="#5a74ff"/>
 <rect x="152" y="96" width="44" height="24" rx="6" fill="#cfe9ff"/><rect x="204" y="96" width="44" height="24" rx="6" fill="#cfe9ff"/>
 <circle cx="146" cy="174" r="16" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/><circle cx="254" cy="174" r="16" fill="#0f1650" stroke="#8fa0f5" stroke-width="3"/>
-<rect x="172" y="142" width="56" height="20" rx="4" fill="#fff"/><text x="200" y="157" text-anchor="middle" fill="#161b57" font-size="12" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">ABC 1234</text>
+<rect x="168" y="142" width="64" height="20" rx="4" fill="#fff"/><text x="200" y="156" text-anchor="middle" fill="#161b57" font-size="11" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" textLength="50" lengthAdjust="spacingAndGlyphs">ABC 1234</text>
 <rect x="162" y="134" width="76" height="36" rx="5" fill="none" stroke="#15c3a6" stroke-width="3"/>
-<rect x="140" y="196" width="120" height="22" rx="5" fill="#15c3a6"/><text x="150" y="211" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Plate recognised</text>
-<rect x="238" y="16" width="146" height="60" rx="10" fill="#fff"/><circle cx="262" cy="46" r="11" fill="#15c3a6"/><path d="M257 46l4 4 8-8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="280" y="42" fill="#6b7394" font-size="11" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Parking ticket</text><text x="280" y="60" fill="#161b57" font-size="12" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Issued automatically</text>
+<rect x="140" y="196" width="135" height="22" rx="5" fill="#15c3a6"/><text x="150" y="211" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="115" lengthAdjust="spacingAndGlyphs">Plate recognised</text>
+<rect x="196" y="16" width="188" height="60" rx="10" fill="#fff"/><circle cx="222" cy="46" r="11" fill="#15c3a6"/><path d="M217 46l4 4 8-8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="242" y="42" fill="#6b7394" font-size="11" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Parking ticket</text><text x="242" y="60" fill="#161b57" font-size="12" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" textLength="128" lengthAdjust="spacingAndGlyphs">Issued automatically</text>
 </svg><div class="ub"><span class="tg">City councils and parking</span><h3>Number plate recognition</h3><p>Models that read number plates for automated parking and automated ticketing. Councils collect the revenue they are owed and can put it back into the city.</p></div></div>
 </div>
 
@@ -442,15 +451,15 @@ section{padding:5.5rem 0}
 <path d="M96 128V254" stroke="#7f8fee" stroke-width="2"/>
 <polygon points="172,198 228,172 284,198" fill="#2f3cb0"/><rect x="180" y="198" width="96" height="56" fill="#26329a"/><rect x="214" y="216" width="28" height="38" fill="#0b1040"/>
 <rect x="166" y="150" width="124" height="112" rx="6" fill="none" stroke="#ff9d9d" stroke-width="2.5" stroke-dasharray="7 5"/>
-<rect x="166" y="128" width="134" height="22" rx="5" fill="#ff9d9d"/><text x="174" y="143" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Restricted room</text>
+<rect x="166" y="128" width="128" height="22" rx="5" fill="#ff9d9d"/><text x="176" y="143" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="108" lengthAdjust="spacingAndGlyphs">Restricted room</text>
 <circle cx="318" cy="224" r="8" fill="#dfe4ff"/><rect x="310" y="234" width="16" height="22" rx="8" fill="#5a74ff"/>
 <rect x="350" y="198" width="86" height="56" fill="#2f3cb0"/><ellipse cx="393" cy="254" rx="43" ry="10" fill="#2f3cb0"/><ellipse cx="393" cy="198" rx="43" ry="10" fill="#3d4cc8"/>
 <path d="M366 214h54M366 228h54" stroke="#5a6be0" stroke-width="2"/>
 <rect x="340" y="150" width="106" height="116" rx="6" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="7 5"/>
-<rect x="340" y="128" width="176" height="22" rx="5" fill="#ffd166"/><text x="348" y="143" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Tank emptied after hours</text>
+<rect x="340" y="128" width="193" height="22" rx="5" fill="#ffd166"/><text x="350" y="143" fill="#161b57" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="173" lengthAdjust="spacingAndGlyphs">Tank emptied after hours</text>
 <rect x="16" y="16" width="528" height="3" fill="#15c3a6" opacity=".55"><animate attributeName="y" values="16;292;16" dur="7s" repeatCount="indefinite"/></rect>
-<rect x="28" y="26" width="196" height="24" rx="12" fill="#000" fill-opacity=".4"/><circle cx="43" cy="38" r="4.5" fill="#ff5a5a"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
-<text x="54" y="42" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">LIVE · Camera 07 · Night</text>
+<rect x="28" y="26" width="216" height="24" rx="12" fill="#000" fill-opacity=".4"/><circle cx="43" cy="38" r="4.5" fill="#ff5a5a"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<text x="54" y="42" fill="#fff" font-size="12" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="176" lengthAdjust="spacingAndGlyphs">LIVE · Camera 07 · Night</text>
 </g>
 <rect x="16" y="308" width="528" height="58" rx="12" fill="#fff"/>
 <circle cx="50" cy="337" r="16" fill="#ffd166"/><text x="50" y="344" text-anchor="middle" fill="#161b57" font-size="20" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">!</text>
@@ -490,7 +499,7 @@ section{padding:5.5rem 0}
 <a class="btn o" href="tel:+263719618527"><svg class="ic"><use href="#i-phone"/></svg> +263 719 618 527</a>
 </div>
 </div>
-<div class="picwrap"><img class="pic" src="spark-poster.png" alt="Spark Point of Sale with receipt printer, POS screen and restaurant ordering" loading="lazy"></div>
+<div class="picwrap"><img class="pic" src="spark-poster.png" alt="Spark Point of Sale with receipt printer, POS screen and restaurant ordering" loading="lazy" decoding="async"></div>
 </div>
 
 <div class="fg">
@@ -558,15 +567,15 @@ section{padding:5.5rem 0}
 <ellipse cx="66" cy="248" rx="20" ry="5" fill="none" stroke="#15c3a6" stroke-width="2.5"/>
 <g fill="#15c3a6"><circle cx="54" cy="280" r="3"/><circle cx="66" cy="280" r="3"/><circle cx="78" cy="280" r="3"/><circle cx="60" cy="296" r="3"/><circle cx="72" cy="296" r="3"/></g>
 <path d="M106 270q14-18 0-36M118 276q22-24 0-48" fill="none" stroke="#15c3a6" stroke-width="3" stroke-linecap="round"/>
-<rect x="26" y="34" width="178" height="76" rx="16" fill="#fff"/><polygon points="58,110 80,110 62,130" fill="#fff"/>
+<rect x="26" y="34" width="196" height="76" rx="16" fill="#fff"/><polygon points="58,110 80,110 62,130" fill="#fff"/>
 <text x="44" y="64" fill="#6b7394" font-size="14" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Hey Google,</text>
-<text x="44" y="91" fill="#161b57" font-size="18" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">open the curtains</text>
-<rect x="104" y="148" width="116" height="40" rx="14" fill="#fff"/><text x="162" y="173" text-anchor="middle" fill="#161b57" font-size="14" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Turn off the TV</text>
+<text x="44" y="91" fill="#161b57" font-size="16" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" textLength="160" lengthAdjust="spacingAndGlyphs">open the curtains</text>
+<rect x="100" y="148" width="132" height="40" rx="14" fill="#fff"/><text x="166" y="173" text-anchor="middle" fill="#161b57" font-size="13" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" textLength="106" lengthAdjust="spacingAndGlyphs">Turn off the TV</text>
 <g font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="#161b57">
-<rect x="214" y="346" width="76" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="228" cy="358" r="4" fill="#15c3a6"/><text x="238" y="362">Curtains</text>
-<rect x="294" y="346" width="76" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="308" cy="358" r="4" fill="#15c3a6"/><text x="318" y="362">TV</text>
-<rect x="374" y="346" width="76" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="388" cy="358" r="4" fill="#15c3a6"/><text x="398" y="362">Lights</text>
-<rect x="454" y="346" width="76" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="468" cy="358" r="4" fill="#15c3a6"/><text x="478" y="362">Door</text>
+<rect x="206" y="346" width="84" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="220" cy="358" r="4" fill="#15c3a6"/><text x="230" y="362" textLength="52" lengthAdjust="spacingAndGlyphs">Curtains</text>
+<rect x="294" y="346" width="84" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="308" cy="358" r="4" fill="#15c3a6"/><text x="318" y="362" textLength="14" lengthAdjust="spacingAndGlyphs">TV</text>
+<rect x="382" y="346" width="84" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="396" cy="358" r="4" fill="#15c3a6"/><text x="406" y="362" textLength="36" lengthAdjust="spacingAndGlyphs">Lights</text>
+<rect x="470" y="346" width="84" height="24" rx="12" fill="#fff" stroke="#cdd8ea"/><circle cx="484" cy="358" r="4" fill="#15c3a6"/><text x="494" y="362" textLength="30" lengthAdjust="spacingAndGlyphs">Door</text>
 </g>
 </svg></div>
 </div></section>
@@ -585,11 +594,11 @@ section{padding:5.5rem 0}
 <div class="price"><b>$150</b><span>Full hosting: $2/month or $20/year</span></div>
 <a class="btn" href="https://wa.me/263719618527?text=I%27m%20interested%20in%20the%203in1%20Business%20Package" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg> Get the package</a>
 </div>
-<div class="picwrap"><img class="pic" src="package-3in1.jpg" alt="Electrify Technologies 3in1 Business Package: website design, WhatsApp chatbot and company emails for $150" loading="lazy"></div>
+<div class="picwrap"><img class="pic" src="package-3in1.jpg" alt="Electrify Technologies 3in1 Business Package: website design, WhatsApp chatbot and company emails for $150" loading="lazy" decoding="async"></div>
 </div></section>
 
 <section id="hr" class="tint"><div class="wrap two rev">
-<div class="picwrap"><img class="pic" src="hr-attendance.jpg" alt="Facial Recognition Attendance System by Electrify Technologies" loading="lazy"></div>
+<div class="picwrap"><img class="pic" src="hr-attendance.jpg" alt="Facial Recognition Attendance System by Electrify Technologies" loading="lazy" decoding="async"></div>
 <div>
 <h2>Facial Recognition Attendance System</h2>
 <span class="bar"></span>
@@ -637,10 +646,10 @@ section{padding:5.5rem 0}
 <circle cx="188" cy="244" r="11" fill="#ffd166" stroke="#f0b429" stroke-width="3"/><circle cx="200" cy="256" r="11" fill="#ffd166" stroke="#f0b429" stroke-width="3"/>
 <rect x="216" y="48" width="126" height="206" rx="20" fill="#0f1650"/><rect x="224" y="62" width="110" height="178" rx="12" fill="#fff"/>
 <text x="236" y="86" fill="#6b7394" font-size="11" font-weight="600" font-family="Plus Jakarta Sans,sans-serif">Wallet</text>
-<text x="236" y="112" fill="#161b57" font-size="24" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">$12.40</text>
-<rect x="236" y="124" width="86" height="24" rx="12" fill="#0a9a83"/><text x="279" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Withdraw</text>
-<rect x="236" y="160" width="86" height="28" rx="8" fill="#eaf4fb"/><text x="244" y="178" fill="#161b57" font-size="10" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Offer done  +$0.50</text>
-<rect x="236" y="194" width="86" height="28" rx="8" fill="#eaf4fb"/><text x="244" y="212" fill="#161b57" font-size="10" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">Referral  +$1.00</text>
+<text x="234" y="112" fill="#161b57" font-size="22" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">$12.40</text>
+<rect x="232" y="124" width="94" height="24" rx="12" fill="#0a9a83"/><text x="279" y="140" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">Withdraw</text>
+<rect x="232" y="160" width="94" height="28" rx="8" fill="#eaf4fb"/><text x="240" y="178" fill="#161b57" font-size="9" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="64" lengthAdjust="spacingAndGlyphs">Offer +$0.50</text>
+<rect x="232" y="194" width="94" height="28" rx="8" fill="#eaf4fb"/><text x="240" y="212" fill="#161b57" font-size="9" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" textLength="74" lengthAdjust="spacingAndGlyphs">Referral +$1.00</text>
 </svg></div>
 </div>
 </div></section>
@@ -674,7 +683,7 @@ section{padding:5.5rem 0}
 </div></section>
 <section id="location" class="tint"><div class="wrap">
 <div class="center intro"><h2>Find us in Mutare</h2><span class="bar"></span><p>We are based in Mutare, Zimbabwe. Message us on WhatsApp and we will arrange a visit or a call.</p></div>
-<div class="map"><iframe title="Map showing Mutare, Zimbabwe" src="https://maps.google.com/maps?q=Mutare%2C%20Zimbabwe&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<div class="map"><iframe title="Map showing Mutare, Zimbabwe" src="https://maps.google.com/maps?q=Mutare%2C%20Zimbabwe&amp;z=13&amp;output=embed" loading="lazy" decoding="async" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
 <div class="row" style="justify-content:center;margin-top:1.4rem"><a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=Mutare%2C%20Zimbabwe" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg> Open in Google Maps</a></div>
 </div></section>
 </main>
@@ -707,6 +716,7 @@ section{padding:5.5rem 0}
 <div class="fbw"><div class="wrap fbot"><span>© 2026 Electrify Technologies. All rights reserved.</span><span>www.electrify.co.zw</span></div></div>
 </footer>
 
+<button class="vo" id="vo" type="button" aria-label="Play welcome message" title="Play welcome message" hidden><svg class="ic"><use href="#i-volume"/></svg></button>
 <a class="wa" href="https://wa.me/263719618527?text=Hello%20Electrify%20Technologies" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
 
 <script>
@@ -716,6 +726,43 @@ L.onclick=function(e){if(e.target.tagName==='A'){L.classList.remove('on');B.setA
 var T=document.querySelectorAll('.fg>.f,.grid>.sv,.three>div,.qs>.qc,.ck>li,.hl>li,.sb>div,.food>div,.two>div,.center,.ct,.about>div,.zim,.steps>li,.cmds>li,.map,.uc');
 T.forEach(function(el){var p=el.parentNode,i=Array.prototype.indexOf.call(p.children,el);el.classList.add('rv');el.style.setProperty('--d',(i%4)*.08+'s')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in');t.style.removeProperty('--d')},1200)}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});T.forEach(function(el){io.observe(el)})}else{T.forEach(function(el){el.classList.add('in')})}
+
+/* pause animations that are off-screen (smoother scrolling) */
+if('IntersectionObserver' in window){
+var hero=document.querySelector('.hero');
+if(hero){new IntersectionObserver(function(es){hero.classList.toggle('off',!es[0].isIntersecting)}).observe(hero)}
+var sv=new IntersectionObserver(function(es){es.forEach(function(e){var n=e.target;if(n.pauseAnimations){e.isIntersecting?n.unpauseAnimations():n.pauseAnimations()}})});
+document.querySelectorAll('svg.art,svg.blob').forEach(function(n){sv.observe(n)});
+}
+/* welcome voice-over */
+(function(){
+var ss=window.speechSynthesis,btn=document.getElementById('vo');
+if(!ss||!window.SpeechSynthesisUtterance)return;
+btn.hidden=false;
+var said=false,armed=false,MSG='Welcome to Electrify Technologies.';
+var FEM=/female|zira|aria|jenny|hazel|susan|samantha|karen|moira|tessa|victoria|fiona|serena|allison|ava|joanna|kendra|kimberly|salli|ivy|emma|amy|sonia|libby|natasha|catherine|linda|heather|google us english|google uk english female/i;
+function pick(){
+var v=ss.getVoices()||[],en=v.filter(function(x){return /^en/i.test(x.lang)}),pool=en.length?en:v;
+var ok=pool.filter(function(x){return FEM.test(x.name)&&!/(^|[^e])male/i.test(x.name.replace(/female/ig,'F'))});
+var pref=ok.filter(function(x){return /en[-_](gb|us|za|zw)/i.test(x.lang)});
+return (pref[0]||ok[0]||null)}
+function say(){
+try{ss.cancel();var u=new SpeechSynthesisUtterance(MSG),v=pick();
+if(v){u.voice=v;u.lang=v.lang}else{u.lang='en-GB'}
+u.pitch=1.15;u.rate=.95;u.volume=1;
+u.onstart=function(){said=true;btn.classList.add('on')};
+u.onend=function(){btn.classList.remove('on')};
+u.onerror=function(){btn.classList.remove('on')};
+ss.speak(u)}catch(e){}}
+function first(){if(said||armed)return;armed=true;
+var go=function(){['pointerdown','touchend','click','keydown'].forEach(function(t){removeEventListener(t,go,true)});if(!said)say()};
+['pointerdown','touchend','click','keydown'].forEach(function(t){addEventListener(t,go,{capture:true})})}
+btn.onclick=function(){said=true;say()};
+function start(){say();setTimeout(function(){if(!said)first()},1200)}
+if((ss.getVoices()||[]).length){start()}
+else{var d=false,run=function(){if(d)return;d=true;start()};ss.onvoiceschanged=run;setTimeout(run,700)}
+addEventListener('pagehide',function(){try{ss.cancel()}catch(e){}});
+})();
 </script>
 </body>
 </html>
