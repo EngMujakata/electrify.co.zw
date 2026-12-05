@@ -205,10 +205,6 @@ footer{background:#0f1450;color:#c7cdf0;padding-top:3rem;font-size:.9rem}
 .sbl .art{border-radius:.8rem}
 .hero .blob{aspect-ratio:auto}
 .off *,.off::before,.off::after,.off .blobbox::before,.off .blobbox::after{animation-play-state:paused!important}
-.vo{position:fixed;left:1rem;bottom:1rem;z-index:60;width:56px;height:56px;border-radius:50%;background:#fff;color:var(--navy);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(22,27,87,.25);cursor:pointer}
-.vo .ic{width:26px;height:26px}
-.vo.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-.vo[hidden]{display:none}
 /* tablet and up */
 @media(min-width:700px){
 .qs{grid-template-columns:repeat(2,1fr)}
@@ -290,7 +286,6 @@ section{padding:5.5rem 0}
 <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 2l9 7.5V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
-<symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
 </defs>
 </svg>
 
@@ -716,7 +711,6 @@ section{padding:5.5rem 0}
 <div class="fbw"><div class="wrap fbot"><span>© 2026 Electrify Technologies. All rights reserved.</span><span>www.electrify.co.zw</span></div></div>
 </footer>
 
-<button class="vo" id="vo" type="button" aria-label="Play welcome message" title="Play welcome message" hidden><svg class="ic"><use href="#i-volume"/></svg></button>
 <a class="wa" href="https://wa.me/263719618527?text=Hello%20Electrify%20Technologies" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
 
 <script>
@@ -734,33 +728,31 @@ if(hero){new IntersectionObserver(function(es){hero.classList.toggle('off',!es[0
 var sv=new IntersectionObserver(function(es){es.forEach(function(e){var n=e.target;if(n.pauseAnimations){e.isIntersecting?n.unpauseAnimations():n.pauseAnimations()}})});
 document.querySelectorAll('svg.art,svg.blob').forEach(function(n){sv.observe(n)});
 }
-/* welcome voice-over */
+/* welcome voice-over: plays on load, or on the visitor's first tap/key if the browser blocks autoplay */
 (function(){
-var ss=window.speechSynthesis,btn=document.getElementById('vo');
+var ss=window.speechSynthesis;
 if(!ss||!window.SpeechSynthesisUtterance)return;
-btn.hidden=false;
-var said=false,armed=false,MSG='Welcome to Electrify Technologies.';
-var FEM=/female|zira|aria|jenny|hazel|susan|samantha|karen|moira|tessa|victoria|fiona|serena|allison|ava|joanna|kendra|kimberly|salli|ivy|emma|amy|sonia|libby|natasha|catherine|linda|heather|google us english|google uk english female/i;
+var said=false,MSG='Welcome to Electrify Technologies.';
+var EV=['pointerdown','pointerup','mousedown','touchend','click','keydown'];
+var MALE=/(^|[^a-z])(male|david|mark|george|guy|ryan|daniel|alex|fred|tom|oliver|arthur|james|rishi|aaron|thomas|gordon|lee|evan|brian|matthew|google uk english male)([^a-z]|$)/i;
+var FEM=/female|zira|aria|jenny|hazel|susan|samantha|karen|moira|tessa|victoria|fiona|serena|allison|ava|joanna|kendra|kimberly|salli|ivy|emma|amy|sonia|libby|natasha|catherine|linda|heather/i;
 function pick(){
 var v=ss.getVoices()||[],en=v.filter(function(x){return /^en/i.test(x.lang)}),pool=en.length?en:v;
-var ok=pool.filter(function(x){return FEM.test(x.name)&&!/(^|[^e])male/i.test(x.name.replace(/female/ig,'F'))});
-var pref=ok.filter(function(x){return /en[-_](gb|us|za|zw)/i.test(x.lang)});
-return (pref[0]||ok[0]||null)}
+var m=pool.filter(function(x){return MALE.test(x.name)&&!FEM.test(x.name)});
+var pref=m.filter(function(x){return /en[-_](gb|us|za|zw|au)/i.test(x.lang)});
+return pref[0]||m[0]||null}
+function off(){EV.forEach(function(t){removeEventListener(t,go,true)})}
+function go(){if(!said)say()}
 function say(){
 try{ss.cancel();var u=new SpeechSynthesisUtterance(MSG),v=pick();
-if(v){u.voice=v;u.lang=v.lang}else{u.lang='en-GB'}
-u.pitch=1.15;u.rate=.95;u.volume=1;
-u.onstart=function(){said=true;btn.classList.add('on')};
-u.onend=function(){btn.classList.remove('on')};
-u.onerror=function(){btn.classList.remove('on')};
+if(v){u.voice=v;u.lang=v.lang;u.pitch=1;}else{u.lang='en-US';u.pitch=.8;}
+u.rate=.98;u.volume=1;
+u.onstart=function(){said=true;off()};
 ss.speak(u)}catch(e){}}
-function first(){if(said||armed)return;armed=true;
-var go=function(){['pointerdown','touchend','click','keydown'].forEach(function(t){removeEventListener(t,go,true)});if(!said)say()};
-['pointerdown','touchend','click','keydown'].forEach(function(t){addEventListener(t,go,{capture:true})})}
-btn.onclick=function(){said=true;say()};
-function start(){say();setTimeout(function(){if(!said)first()},1200)}
+EV.forEach(function(t){addEventListener(t,go,{capture:true})});
+function start(){say();setTimeout(function(){if(!said)say()},800)}
 if((ss.getVoices()||[]).length){start()}
-else{var d=false,run=function(){if(d)return;d=true;start()};ss.onvoiceschanged=run;setTimeout(run,700)}
+else{var d=false,run=function(){if(d)return;d=true;start()};ss.onvoiceschanged=run;setTimeout(run,600)}
 addEventListener('pagehide',function(){try{ss.cancel()}catch(e){}});
 })();
 </script>
